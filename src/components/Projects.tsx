@@ -38,7 +38,7 @@ function Projects({ projects }: ProjectsProps) {
                                 <img 
                                     src={project.imageURL} 
                                     alt={project.title} 
-                                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" 
+                                    className="object-cover object-top w-full h-full transition-transform duration-500 ease-out group-hover:scale-105" 
                                 />
                                 {/* Difuminado (gradiente) en la parte inferior de la imagen */}
                                 <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white via-white/50 to-transparent pointer-events-none" />

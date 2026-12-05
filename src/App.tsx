@@ -5,8 +5,6 @@ import Footer from "./components/Footer";
 import heroImage from "./assets/hero.png";
 import sunPiratesImage from "./assets/sun_pirates.png";
 import javareadyImage from "./assets/javaready.png";
-import tempumImage from "./assets/tempumvercel.png";
-import agentemotorImage from "./assets/agentemotorpicture.png";
 
 function App() {
     return (
@@ -48,7 +46,7 @@ function App() {
                         {
                             title: "Tempum — Sistema de Reservas",
                             description: "Aplicación web completa para la gestión y programación de citas orientada a personas y negocios que ofrecen cualquier tipo de servicio. Cuenta con un calendario interactivo, panel de control de estadísticas de reserva (confirmadas y pendientes), listado de citas y autenticación de usuarios con seguridad JWT.",
-                            imageURL: tempumImage,
+                            imageURL: "/images/tempum-preview.png",
                             technologies: ["React", "TypeScript", "Tailwind CSS", "Spring Boot", "Spring Security", "MySQL", "JWT"],
                             projectURL: "https://tempum.vercel.app/",
                             githubURL: "https://github.com/JuanmSoftware/tempum"
@@ -56,7 +54,7 @@ function App() {
                         {
                             title: "Agente Motor — Gestión de Pólizas",
                             description: "Aplicación web integral para la gestión y seguimiento de pólizas de seguros de vehículos. Diseñada para intermediarios de seguros, permite administrar el registro, renovación y control de pólizas vigentes a través de un panel de control interactivo.",
-                            imageURL: agentemotorImage,
+                            imageURL: "/images/agente-motor-preview.png",
                             technologies: ["React", "JavaScript", "Vite", "Spring Boot", "JPA Hibernate", "SQLite"],
                             projectURL: "https://agentemotor.vercel.app/",
                             githubURL: "https://github.com/JuanmSoftware/agentemotor"
