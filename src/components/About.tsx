@@ -227,7 +227,7 @@ function About() {
                                                     loading="lazy"
                                                     className={`w-4 h-4 object-contain shrink-0 filter brightness-0 invert opacity-75 transition-all duration-200 ${
                                                         item.keepInvertedOnHover
-                                                            ? "group-hover:opacity-100"
+                                                            ? "group-hover:brightness-100 group-hover:invert group-hover:hue-rotate-180 group-hover:opacity-100"
                                                             : "group-hover:brightness-100 group-hover:invert-0 group-hover:opacity-100"
                                                     }`}
                                                 />
