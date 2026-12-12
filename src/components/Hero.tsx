@@ -1,79 +1,129 @@
+import { motion } from "motion/react";
+
 interface HeroProps {
- title: string;
- description: string;
- imagenURL: string;
- sunPiratesURL?: string;
+    imagenURL: string;
 }
 
-function Hero ({ title, description, imagenURL, sunPiratesURL }: HeroProps) {
-    return ( 
-        <section className="relative min-h-screen bg-[#05051d] flex items-center overflow-hidden">
+const HEADLINE_LINES = ["Juan", "Martínez"];
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
-            {/* Background Sun Pirates Emblem */}
-            {sunPiratesURL && (
-                <div className="absolute -top-16 -left-16 md:-top-28 md:-left-28 w-80 h-80 md:w-96 md:h-96 opacity-25 pointer-events-none select-none z-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                    <div className="w-full h-full animate-spin-slow">
-                        <img 
-                            src={sunPiratesURL} 
-                            alt="Sun Pirates Sun Logo" 
-                            className="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(239,68,68,0.4)] mix-blend-screen"
+function Hero({ imagenURL }: HeroProps) {
+    return (
+        <section
+            id="top"
+            className="relative min-h-screen bg-bg bg-grain text-fg flex flex-col justify-between pt-28 pb-8 md:pt-36 md:pb-12 border-b border-border overflow-hidden"
+        >
+            <div className="max-w-7xl mx-auto w-full px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end my-auto">
+                {/* Columna principal: Titular + subtítulo mono + frase */}
+                <div className="lg:col-span-8">
+                    <motion.p
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2, ease: EASE_EDITORIAL }}
+                        className="font-mono text-xs sm:text-sm text-muted tracking-wide mb-6 flex items-center gap-3"
+                    >
+                        <span
+                            className="inline-block w-2 h-2 rounded-full bg-accent shrink-0"
+                            aria-hidden="true"
+                        />
+                        <span>Desarrollador Full-Stack — React · TypeScript · Java · Spring Boot</span>
+                    </motion.p>
+
+                    <h1 className="text-[clamp(3.5rem,12vw,11rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-fg">
+                        {HEADLINE_LINES.map((line, index) => (
+                            <span key={line} className="block overflow-hidden pb-1">
+                                <motion.span
+                                    className="block"
+                                    initial={{ y: "100%" }}
+                                    animate={{ y: "0%" }}
+                                    transition={{
+                                        duration: 0.75,
+                                        delay: index * 0.08,
+                                        ease: EASE_EDITORIAL,
+                                    }}
+                                >
+                                    {line}
+                                </motion.span>
+                            </span>
+                        ))}
+                    </h1>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.32, ease: EASE_EDITORIAL }}
+                        className="mt-8 max-w-xl text-base md:text-lg text-muted leading-relaxed"
+                    >
+                        Construyo aplicaciones web y APIs robustas en Java Spring Boot y React,
+                        priorizando la arquitectura limpia, la seguridad y el despliegue automatizado
+                        en AWS.
+                    </motion.p>
+                </div>
+
+                {/* Columna secundaria: sello tipográfico giratorio + ilustración */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.35, ease: EASE_EDITORIAL }}
+                    className="lg:col-span-4 flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-end gap-6"
+                >
+                    {/* Sello tipográfico circular neutral */}
+                    <div
+                        className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center"
+                        aria-hidden="true"
+                    >
+                        <svg
+                            viewBox="0 0 120 120"
+                            className="w-full h-full animate-spin-slow text-muted"
+                        >
+                            <defs>
+                                <path
+                                    id="hero-circle-text"
+                                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                                />
+                            </defs>
+                            <text className="fill-current font-mono text-[9.2px] uppercase tracking-[0.18em]">
+                                <textPath href="#hero-circle-text">
+                                    Full-Stack · Java · React · AWS ·
+                                </textPath>
+                            </text>
+                        </svg>
+                        <span className="absolute w-2.5 h-2.5 rounded-full bg-accent" />
+                    </div>
+
+                    {/* Ilustración secundaria */}
+                    <div className="relative rounded-2xl border border-border bg-surface p-4 w-44 sm:w-52 lg:w-64">
+                        <img
+                            src={imagenURL}
+                            alt="Ilustración de desarrollador trabajando"
+                            width={500}
+                            height={500}
+                            className="w-full h-auto object-contain opacity-90"
                         />
                     </div>
-                </div>
-            )}
-
-        {/* Contenedor centrado */}
-        <div className="max-w-6xl mx-auto px-8 flex flex-col md:flex-row items-center w-full z-10 gap-12">
-
-        {/* Columna izquierda */}
-        <div className="flex-1">
-            <h1 className="text-7xl md:text-8xl font-light text-white mb-8 tracking-tight">
-                {title.split("").map((char, index) => (
-                    <span 
-                        key={index} 
-                        className="animate-letter" 
-                        style={{ animationDelay: `${index * 0.06}s` }}
-                    >
-                        {char === " " ? "\u00A0" : char}
-                    </span>
-                ))}
-            </h1>
-            <p className="text-slate-300 text-lg max-w-lg leading-relaxed font-light animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-                {description}
-            </p>
-        </div>
-
-        {/* Columna derecha */}
-        <div className="flex-1 flex justify-center animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
-            <div className="animate-float">
-                <img 
-                src={imagenURL}
-                alt="Developer Illustration"
-                className="w-[320px] sm:w-[420px] md:w-[500px] drop-shadow-2xl filter hue-rotate-[75deg] saturate-[1.6]"
-                />
+                </motion.div>
             </div>
-        </div>
-        
-        </div>
 
-        {/* Curva Inferior */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
-            <svg 
-                viewBox="0 0 1440 80" 
-                preserveAspectRatio="none" 
-                xmlns="http://www.w3.org/2000/svg" 
-                className="relative block w-full h-[80px]"
+            {/* Indicador inferior de scroll */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.45, ease: EASE_EDITORIAL }}
+                className="max-w-7xl mx-auto w-full px-6 md:px-10 pt-8 flex items-center justify-between text-xs font-mono text-muted"
             >
-            <path 
-            d="M0,80 C360,0 1080,0 1440,80 L1440,80 L0,80 Z"
-            fill="white"
-            />
-            </svg>
-        </div>
-
-
-    </section>
-     );
+                <span>[ 00 / PORTAFOLIO ]</span>
+                <a
+                    href="#proyectos"
+                    className="inline-flex items-center gap-2 min-h-[44px] text-fg hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                    <span>Explorar proyectos</span>
+                    <span aria-hidden="true" className="text-accent">
+                        ↓
+                    </span>
+                </a>
+            </motion.div>
+        </section>
+    );
 }
 
 export default Hero;
