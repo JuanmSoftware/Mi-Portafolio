@@ -49,12 +49,12 @@ const STACK_CATEGORIES: StackCategory[] = [
             {
                 name: "Tailwind CSS",
                 iconURL:
-                    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+                    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
             },
             {
                 name: "Vite",
                 iconURL:
-                    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
+                    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg",
             },
         ],
     },
@@ -121,7 +121,7 @@ const STACK_CATEGORIES: StackCategory[] = [
             {
                 name: "AWS",
                 iconURL:
-                    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+                    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
                 keepInvertedOnHover: true,
             },
             {
