@@ -119,7 +119,7 @@ const STACK_CATEGORIES: StackCategory[] = [
         title: "Cloud y herramientas",
         items: [
             {
-                name: "AWS (EC2, CloudWatch)",
+                name: "AWS",
                 iconURL:
                     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
                 keepInvertedOnHover: true,
